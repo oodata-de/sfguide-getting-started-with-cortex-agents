@@ -1,0 +1,7 @@
+version: 1
+artifacts:
+  - path: ../20261206_sales_metrics.sv.yaml
+    type: semantic_view
+    targets:
+      default:
+        object: SALES_INTELLIGENCE.DATA.SALES_METRICS_VIEW

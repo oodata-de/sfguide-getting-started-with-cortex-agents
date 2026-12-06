@@ -1,0 +1,91 @@
+name: SALES_METRICS_VIEW
+execute_as: OWNER
+tables:
+  - name: SALES_METRICS
+    description: "The table contains records of sales performance metrics. Each record represents a single sales deal and includes details about the customer, deal value, and sales stage."
+    base_table:
+      database: SALES_INTELLIGENCE
+      schema: DATA
+      table: SALES_METRICS
+    dimensions:
+      - name: CUSTOMER_NAME
+        description: The name of the customer.
+        expr: CUSTOMER_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - TechCorp Inc
+          - SmallBiz Solutions
+          - SecureBank Ltd
+      - name: DEAL_ID
+        description: A unique identifier for each sales deal.
+        expr: DEAL_ID
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - DEAL001
+          - DEAL002
+          - DEAL003
+      - name: PRODUCT_LINE
+        description: The type of product line offered.
+        expr: PRODUCT_LINE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Enterprise Suite
+          - Basic Package
+          - Premium Security
+      - name: SALES_REP
+        description: The name of the sales representative.
+        expr: SALES_REP
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Sarah Johnson
+          - Mike Chen
+          - Rachel Torres
+      - name: SALES_STAGE
+        description: The current status of the sales opportunity.
+        expr: SALES_STAGE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Closed
+          - Lost
+          - Pending
+      - name: WIN_STATUS
+        description: A boolean value indicating whether the sale was successful.
+        expr: WIN_STATUS
+        data_type: BOOLEAN
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "0"
+    facts:
+      - name: DEAL_VALUE
+        expr: DEAL_VALUE
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - "75000"
+          - "25000"
+          - "150000"
+    metrics:
+      - name: AVERAGE_DEAL_SIZE
+        expr: AVG(DEAL_VALUE)
+        access_modifier: public_access
+      - name: TOTAL_DEALS
+        expr: COUNT(*)
+        access_modifier: public_access
+      - name: WIN_RATE
+        expr: SUM(CASE WHEN WIN_STATUS = TRUE THEN 1 ELSE 0 END) / COUNT(*)
+        access_modifier: public_access
+    time_dimensions:
+      - name: CLOSE_DATE
+        expr: CLOSE_DATE
+        data_type: DATE
+        access_modifier: public_access
+        sample_values:
+          - "19768"
+          - "19754"
+          - "19752"
